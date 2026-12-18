@@ -4,18 +4,19 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
-### Bug Fixes
+### Other
 
-- Drop container stats after the Docker stream ends
-- **deps:** Patch security advisories in Cargo.lock
+- **release:** Bump version to 0.10.2
 
-## [0.10.1] - 2026-10-13
+## [0.10.1] - 2026-12-18
 
 ### Bug Fixes
 
 - **deps:** Update rust crate nvml-wrapper to 0.13
 - **deps:** Update rust crate wincode to 0.6
 - **deps:** Update rust crate yawc to 0.4
+- Drop container stats after the Docker stream ends
+- **deps:** Patch security advisories in Cargo.lock
 
 ### Performance
 
