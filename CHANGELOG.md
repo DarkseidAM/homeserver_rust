@@ -2,17 +2,27 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.10.2] - 2026-12-18
+
+### Bug Fixes
+
+- **deps:** Update rust crate nvml-wrapper to 0.13
+- **deps:** Update rust crate wincode to 0.6
+- **deps:** Update rust crate yawc to 0.4
+- Drop container stats after the Docker stream ends
+- **deps:** Patch security advisories in Cargo.lock
+
 ## [0.10.1] - 2026-09-06
-
-### CI/CD
-
-- **release:** Use git-cliff --latest to generate notes only for current release
 
 ### Performance
 
 - Sysfs caching, database pragmas, incremental vacuum, and collect_all consolidation
 
-## [0.10.0] - 2026-09-05
+### Release
+
+- Bump version to 0.10.1
+
+## [0.10.0] - 2026-09-06
 
 ### Bug Fixes
 
@@ -20,7 +30,7 @@ All notable changes to this project will be documented in this file.
 
 ### CI/CD
 
-- Fetch tags and pass explicit tag to git cliff in release workflow
+- **release:** Use git-cliff --latest to generate notes only for current release
 
 ### Documentation
 
@@ -48,30 +58,49 @@ All notable changes to this project will be documented in this file.
 
 ## [0.9.1] - 2026-09-05
 
+### CI/CD
+
+- Fetch tags and pass explicit tag to git cliff in release workflow
+
+### Release
+
+- Bump version to 0.9.1
+
+## [0.9.0] - 2026-09-05
+
 ### Bug Fixes
 
 - **ci:** Ensure lowercase repository name in Docker image references
 
 ### CI/CD
 
+- Trigger checks for phase5 against main
 - Grant checks write permission to audit job
 - Use native ARM64 and AMD64 matrix runners for Docker builds
 - Optimize security audit with pre-built binary and fix docker cache permissions
 - Switch Docker build cache to GHCR registry cache
 
+### Features
+
+- **gpu:** NVIDIA(NVML)+AMD/Intel(sysfs) GPU metrics, schema v4
+- **smart:** SMART disk health via smartctl, schema v5
+- **alerting:** Threshold rules with tracing + webhook notifications
+
+### Other
+
+- **graphify:** Refresh knowledge graph for Phase 5 (gpu/smart/alerting)
+- **graphify:** Refresh knowledge graph for Phase 5 test additions
+- **graphify:** Refresh knowledge graph for phase5
+- **release:** Bump version to 0.9.0
+
 ### Performance
 
+- **gpu:** Offload collect to spawn_blocking; avoid clone in sort; strip_prefix
 - Add optimized release profile with fat LTO and abort panic
 
-### Release
+### Testing
 
-- Bump version to 0.9.1
-
-## [0.9.0] - 2026-06-30
-
-### CI/CD
-
-- Trigger checks for phase5 against main
+- **phase5:** GPU/SMART persistence round-trips, persist gating, aggregation carry-over
 
 ## [0.8.0] - 2026-06-25
 
@@ -95,26 +124,14 @@ All notable changes to this project will be documented in this file.
 - Add graphify knowledge graph (416 nodes, 917 edges, 25 communities)
 - **history:** Full CPU/RAM fidelity + additive schema migrations
 - **ws,ops:** Permessage-deflate via yawc, /health endpoint, gosu shutdown
-- **gpu:** NVIDIA(NVML)+AMD/Intel(sysfs) GPU metrics, schema v4
-- **smart:** SMART disk health via smartctl, schema v5
-- **alerting:** Threshold rules with tracing + webhook notifications
 
 ### Other
 
 - Add graphify-rs MCP server config and enable it for Claude Code
-- **graphify:** Refresh knowledge graph for Phase 5 (gpu/smart/alerting)
-- **graphify:** Refresh knowledge graph for Phase 5 test additions
-- **graphify:** Refresh knowledge graph for phase5
-- **release:** Bump version to 0.9.0
 
 ### Performance
 
 - Phase 1 correctness & performance hardening
-- **gpu:** Offload collect to spawn_blocking; avoid clone in sort; strip_prefix
-
-### Testing
-
-- **phase5:** GPU/SMART persistence round-trips, persist gating, aggregation carry-over
 
 ## [0.7.1] - 2026-06-21
 
