@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Bug Fixes
 
 - Drop container stats after the Docker stream ends
+- **deps:** Patch security advisories in Cargo.lock
 
 ## [0.10.1] - 2026-10-13
 
