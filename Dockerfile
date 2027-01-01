@@ -1,6 +1,6 @@
 # Multi-stage build for Rust homeserver
 
-FROM rust:1.98-slim AS builder
+FROM rust:1.101-slim AS builder
 
 WORKDIR /build
 
